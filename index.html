@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="tracker" aria-label="Expense tracker">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Private Finance</p>
+          <h1>Expense Tracker</h1>
+        </div>
+        <div class="balance-card">
+          <span>Balance</span>
+          <strong id="balanceAmount">$0.00</strong>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Financial summary">
+        <article class="summary-card income">
+          <span>Total Income</span>
+          <strong id="incomeAmount">$0.00</strong>
+        </article>
+        <article class="summary-card expense">
+          <span>Total Expense</span>
+          <strong id="expenseAmount">$0.00</strong>
+        </article>
+        <article class="summary-card count">
+          <span>Records</span>
+          <strong id="recordCount">0</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <form class="entry-form" id="entryForm">
+          <div class="form-header">
+            <div>
+              <p class="eyebrow">New Record</p>
+              <h2 id="formTitle">Add Transaction</h2>
+            </div>
+            <button class="ghost-button" id="cancelEditButton" type="button" hidden>Cancel</button>
+          </div>
+
+          <label for="descriptionInput">Description</label>
+          <input id="descriptionInput" type="text" placeholder="Salary, dinner, investment..." maxlength="80" required>
+
+          <label for="amountInput">Amount</label>
+          <input id="amountInput" type="number" placeholder="0.00" min="0.01" step="0.01" required>
+
+          <label for="typeInput">Type</label>
+          <select id="typeInput">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <label for="categoryInput">Category</label>
+          <input id="categoryInput" type="text" placeholder="Work, food, travel..." maxlength="40" required>
+
+          <button class="submit-button" type="submit" id="submitButton">Add Transaction</button>
+        </form>
+
+        <section class="chart-panel" aria-label="Income vs expense chart">
+          <div class="panel-heading">
+            <p class="eyebrow">Income vs Expense</p>
+            <span id="chartStatus">No data</span>
+          </div>
+
+          <div class="chart-bars">
+            <div class="chart-row">
+              <div class="chart-label">
+                <span>Income</span>
+                <strong id="chartIncomeLabel">$0.00</strong>
+              </div>
+              <div class="track">
+                <div class="bar income-bar" id="incomeBar"></div>
+              </div>
+            </div>
+
+            <div class="chart-row">
+              <div class="chart-label">
+                <span>Expense</span>
+                <strong id="chartExpenseLabel">$0.00</strong>
+              </div>
+              <div class="track">
+                <div class="bar expense-bar" id="expenseBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ratio-ring" aria-label="Expense ratio">
+            <div class="ring" id="ratioRing">
+              <span id="ratioText">0%</span>
+            </div>
+            <p>Expense ratio</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="transactions-panel" aria-label="Transactions">
+        <div class="panel-heading">
+          <p class="eyebrow">Ledger</p>
+          <button class="ghost-button danger" id="clearAllButton" type="button">Clear All</button>
+        </div>
+
+        <ul class="transaction-list" id="transactionList"></ul>
+
+        <div class="empty-state" id="emptyState">
+          <span>◇</span>
+          <h2>No transactions yet</h2>
+          <p>Add your first income or expense to begin tracking your balance.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
